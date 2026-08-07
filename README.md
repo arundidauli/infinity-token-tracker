@@ -28,18 +28,13 @@ npm install -g @aruninf/infinity-token-tracker
 ```
 *(Requires Node.js 22.13+)*
 
-### 2. Via Homebrew (macOS)
-```bash
-brew install infinity-token-tracker
-```
-
-### 3. Run directly with other package managers
+### 2. Run directly with other package runners
 ```bash
 # Using Bun
-bunx infinity
+bunx @aruninf/infinity-token-tracker
 
 # Using PNPM
-pnpm dlx infinity
+pnpm dlx @aruninf/infinity-token-tracker
 ```
 
 ---
