@@ -106,7 +106,7 @@ function warnUnrecognizedSchemaOnce(providerLabel: string, missing: string[]): v
   warnedSchemas.set(providerLabel, providerSet)
   process.stderr.write(
     `infinity: ${providerLabel} database is missing expected tables (${missing.join(', ')}). ` +
-    `Run ${providerLabel} once to apply migrations, or report at https://github.com/TODO/infinity-token-tracker/issues if this persists.\n`
+    `Run ${providerLabel} once to apply migrations, or report at https://github.com/aruninf/infinity-token-tracker/issues if this persists.\n`
   )
 }
 

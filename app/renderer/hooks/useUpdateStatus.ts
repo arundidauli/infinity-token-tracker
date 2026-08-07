@@ -27,7 +27,7 @@ export function useUpdateStatus(): UpdateStatus | null {
  *  no single direct asset fits (Linux ships three formats) or the platform is
  *  unknown. https-only, so it passes the openExternal allowlist. */
 export function releasePageUrl(tag: string): string {
-  return `https://github.com/TODO/infinity-token-tracker/releases/tag/${tag}`
+  return `https://github.com/aruninf/infinity-token-tracker/releases/tag/${tag}`
 }
 
 /** Official signed Windows distribution. The Store handles installation and
@@ -52,7 +52,7 @@ export function directDownloadUrl(tag: string, platform: string | undefined, arc
     return MICROSOFT_STORE_URL
   }
   if (!file) return null
-  return `https://github.com/TODO/infinity-token-tracker/releases/download/${tag}/${file}`
+  return `https://github.com/aruninf/infinity-token-tracker/releases/download/${tag}/${file}`
 }
 
 /** The Download click target: direct asset when determinable, else the page. */

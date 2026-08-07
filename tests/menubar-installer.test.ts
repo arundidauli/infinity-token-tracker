@@ -92,11 +92,11 @@ describe('resolveMenubarReleaseAssets', () => {
     expect(resolved.release.tag_name).toBe('mac-v0.9.15')
     expect(resolved.zip.name).toBe('InfinityTokenTrackerMenubar-v0.9.15.zip')
     expect(resolved.zip.browser_download_url).toBe(
-      'https://github.com/TODO/infinity-token-tracker/releases/download/mac-v0.9.15/InfinityTokenTrackerMenubar-v0.9.15.zip'
+      'https://github.com/aruninf/infinity-token-tracker/releases/download/mac-v0.9.15/InfinityTokenTrackerMenubar-v0.9.15.zip'
     )
     expect(resolved.checksum.name).toBe('InfinityTokenTrackerMenubar-v0.9.15.zip.sha256')
     expect(resolved.checksum.browser_download_url).toBe(
-      'https://github.com/TODO/infinity-token-tracker/releases/download/mac-v0.9.15/InfinityTokenTrackerMenubar-v0.9.15.zip.sha256'
+      'https://github.com/aruninf/infinity-token-tracker/releases/download/mac-v0.9.15/InfinityTokenTrackerMenubar-v0.9.15.zip.sha256'
     )
   })
 
@@ -152,7 +152,7 @@ describe('resolveMenubarReleaseAssets', () => {
   })
 
   it('uses HTTPS proxy for GitHub HTTPS downloads', () => {
-    const proxyUrl = resolveProxyUrlForUrl('https://api.github.com/repos/TODO/infinity-token-tracker/releases', {
+    const proxyUrl = resolveProxyUrlForUrl('https://api.github.com/repos/aruninf/infinity-token-tracker/releases', {
       HTTPS_PROXY: 'http://proxy.company.test:8080',
     })
 
@@ -160,7 +160,7 @@ describe('resolveMenubarReleaseAssets', () => {
   })
 
   it('bypasses proxy when NO_PROXY matches the download host', () => {
-    const proxyUrl = resolveProxyUrlForUrl('https://api.github.com/repos/TODO/infinity-token-tracker/releases', {
+    const proxyUrl = resolveProxyUrlForUrl('https://api.github.com/repos/aruninf/infinity-token-tracker/releases', {
       HTTPS_PROXY: 'http://proxy.company.test:8080',
       NO_PROXY: '.github.com',
     })
@@ -169,7 +169,7 @@ describe('resolveMenubarReleaseAssets', () => {
   })
 })
 
-const ZIP_URL = 'https://github.com/TODO/infinity-token-tracker/releases/download/mac-v0.9.19/InfinityTokenTrackerMenubar-v0.9.19.zip'
+const ZIP_URL = 'https://github.com/aruninf/infinity-token-tracker/releases/download/mac-v0.9.19/InfinityTokenTrackerMenubar-v0.9.19.zip'
 const CHECKSUM_URL = `${ZIP_URL}.sha256`
 
 /** Minimal stand-in for the fetch response surface the asset downloads touch. */

@@ -3,6 +3,6 @@
   "description": "Monitor AI coding assistant token usage and costs",
   "uuid": "infinity@infinity.dev",
   "shell-version": ["45", "46", "47", "48", "49", "50"],
-  "url": "https://github.com/TODO/infinity-token-tracker",
+  "url": "https://github.com/aruninf/infinity-token-tracker",
   "settings-schema": "org.gnome.shell.extensions.infinity"
 }

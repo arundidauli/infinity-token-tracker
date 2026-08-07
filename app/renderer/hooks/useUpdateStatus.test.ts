@@ -7,7 +7,7 @@ vi.mock('../lib/ipc', () => ({
 import { directDownloadUrl, MICROSOFT_STORE_URL, releasePageUrl, updateDownloadUrl } from './useUpdateStatus'
 
 const TAG = 'desktop-v0.9.19'
-const BASE = 'https://github.com/TODO/infinity-token-tracker/releases/download/desktop-v0.9.19'
+const BASE = 'https://github.com/aruninf/infinity-token-tracker/releases/download/desktop-v0.9.19'
 
 describe('directDownloadUrl', () => {
   it('maps macOS arm64 to the arm64 dmg', () => {
@@ -38,7 +38,7 @@ describe('updateDownloadUrl fallback', () => {
   it('falls back to the release page when no direct asset fits', () => {
     // The mocked bridge reports linux, where no single asset fits, so the
     // click target is the release page.
-    expect(releasePageUrl(TAG)).toBe('https://github.com/TODO/infinity-token-tracker/releases/tag/desktop-v0.9.19')
+    expect(releasePageUrl(TAG)).toBe('https://github.com/aruninf/infinity-token-tracker/releases/tag/desktop-v0.9.19')
     expect(updateDownloadUrl(TAG)).toBe(releasePageUrl(TAG))
   })
 })

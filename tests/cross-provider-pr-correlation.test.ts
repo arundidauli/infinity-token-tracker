@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { correlateCrossProviderPrSessions, extractPrUrlsFromText } from '../src/parser.js'
 import type { ClassifiedTurn, ParsedApiCall, ProjectSummary, SessionSummary } from '../src/types.js'
 
-const A = 'https://github.com/TODO/infinity-token-tracker/pull/790'
-const B = 'https://github.com/TODO/infinity-token-tracker/pull/791'
+const A = 'https://github.com/aruninf/infinity-token-tracker/pull/790'
+const B = 'https://github.com/aruninf/infinity-token-tracker/pull/791'
 
 function call(provider: string, timestamp: string, command?: string): ParsedApiCall {
   return {

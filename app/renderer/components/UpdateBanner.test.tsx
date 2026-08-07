@@ -42,7 +42,7 @@ describe('UpdateBanner', () => {
     expect(banner).toHaveTextContent('Update available: Infinity Token Tracker 0.9.17')
 
     fireEvent.click(screen.getByRole('button', { name: 'Download' }))
-    expect(mocks.openExternal).toHaveBeenCalledWith('https://github.com/TODO/infinity-token-tracker/releases/tag/desktop-v0.9.17')
+    expect(mocks.openExternal).toHaveBeenCalledWith('https://github.com/aruninf/infinity-token-tracker/releases/tag/desktop-v0.9.17')
   })
 
   it('does not render when the running version is current', async () => {

@@ -548,7 +548,7 @@ describe('(h) provider filter excludes claude from the orphan pass', () => {
       }),
       JSON.stringify({
         type: 'pr-link', sessionId: 'claude-leak-1', timestamp: '2026-07-18T12:00:20.000Z',
-        prUrl: 'https://github.com/TODO/infinity-token-tracker/pull/1',
+        prUrl: 'https://github.com/aruninf/infinity-token-tracker/pull/1',
       }),
     ].join('\n') + '\n')
     return filePath

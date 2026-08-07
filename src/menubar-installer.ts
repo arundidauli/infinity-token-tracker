@@ -15,8 +15,8 @@ import {
 
 /// Public GitHub repo that hosts macOS release builds. Normal installs use direct
 /// versioned release asset URLs; the API scan is only a fallback for missing assets.
-const RELEASE_API = 'https://api.github.com/repos/TODO/infinity-token-tracker/releases?per_page=20'
-const RELEASE_DOWNLOAD_BASE = 'https://github.com/TODO/infinity-token-tracker/releases/download'
+const RELEASE_API = 'https://api.github.com/repos/aruninf/infinity-token-tracker/releases?per_page=20'
+const RELEASE_DOWNLOAD_BASE = 'https://github.com/aruninf/infinity-token-tracker/releases/download'
 const APP_BUNDLE_NAME = 'InfinityTokenTrackerMenubar.app'
 const EXPECTED_BUNDLE_ID = 'org.infinity.infinity-token-tracker-menubar'
 const VERSIONED_ASSET_PATTERN = /^InfinityTokenTrackerMenubar-v.+\.zip$/
@@ -101,7 +101,7 @@ export function resolveMenubarReleaseAssets(release: ReleaseResponse): ResolvedA
   if (!zip) {
     throw new Error(
       `No ${APP_BUNDLE_NAME} versioned zip found in release ${release.tag_name}. ` +
-      `Check https://github.com/TODO/infinity-token-tracker/releases.`
+      `Check https://github.com/aruninf/infinity-token-tracker/releases.`
     )
   }
   const checksum = release.assets.find(a => a.name === `${zip.name}.sha256`)

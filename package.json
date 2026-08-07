@@ -44,12 +44,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/TODO/infinity-token-tracker.git"
+    "url": "git+https://github.com/aruninf/infinity-token-tracker.git"
   },
   "bugs": {
-    "url": "https://github.com/TODO/infinity-token-tracker/issues"
+    "url": "https://github.com/aruninf/infinity-token-tracker/issues"
   },
-  "homepage": "https://github.com/TODO/infinity-token-tracker#readme",
+  "homepage": "https://github.com/aruninf/infinity-token-tracker#readme",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
     "bonjour-service": "^1.4.1",
