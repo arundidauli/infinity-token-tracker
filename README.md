@@ -81,7 +81,25 @@ infinity optimize --apply     # Apply automated context optimization rules
 
 For a fully-featured desktop experience containing timeline charts, context growth graphs, tool cost breakdown charts, and real-time alert widgets:
 
-1. Clone this repository.
+### 1. Download Pre-compiled Installers
+Go to the **[GitHub Releases](https://github.com/aruninf/infinity-token-tracker/releases)** page to download the installer for your platform:
+
+* 🍎 **macOS**: Download the Apple Silicon (`-arm64.dmg`) or Intel (`.dmg`) disk image. Mount and drag it to your Applications folder.
+  * You can also run the menu bar app using:
+    ```bash
+    infinity menubar
+    ```
+* 🪟 **Windows**: Download the Windows installer (`.exe`) to install the application locally.
+* 🐧 **Linux**: Download the `.deb` (Debian/Ubuntu), `.rpm` (RedHat/Fedora), or standalone `.AppImage` package.
+
+### 2. Building from Source (For Developers)
+If you want to build and run the desktop application from the source code:
+
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/aruninf/infinity-token-tracker.git
+   cd infinity-token-tracker
+   ```
 2. Install dependencies:
    ```bash
    cd app
@@ -89,10 +107,10 @@ For a fully-featured desktop experience containing timeline charts, context grow
    ```
 3. Run or package the application:
    ```bash
-   # Run local dev environment
+   # Run the local development environment
    npm run dev
 
-   # Package executable for macOS
+   # Package executable for your current OS
    npm run package
    ```
 
