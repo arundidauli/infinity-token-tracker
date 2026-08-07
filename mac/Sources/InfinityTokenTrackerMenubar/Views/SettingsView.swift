@@ -849,21 +849,9 @@ private struct AboutSettingsTab: View {
             Text("AI Coding Cost Tracker")
                 .font(.system(size: 12))
                 .foregroundStyle(.secondary)
-            Text("Version \(appVersion) (\(buildVersion))")
+                        Text("Version \(appVersion) (\(buildVersion))")
                 .font(.codeMono(size: 11))
                 .foregroundStyle(.secondary)
-            Link(destination: URL(string: "https://github.com/TODO/infinity-token-tracker")!) {
-                Label("Star on GitHub", systemImage: "star.fill")
-                    .font(.system(size: 12, weight: .medium))
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(Theme.brandAccent)
-            HStack(spacing: 10) {
-                Link("GitHub", destination: URL(string: "https://github.com/TODO/infinity-token-tracker")!)
-                Link("Issues", destination: URL(string: "https://github.com/TODO/infinity-token-tracker/issues")!)
-                Link("Sponsor", destination: URL(string: "https://github.com/sponsors/iamtoruk")!)
-            }
-            .font(.system(size: 12))
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding()
