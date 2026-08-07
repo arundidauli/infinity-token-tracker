@@ -6,6 +6,17 @@
 
 ---
 
+## 🌟 Key Benefits
+
+* **🔒 100% Private & Local-First**: No proxies, wrappers, or external API keys required. Your source code, prompts, and credentials never leave your machine.
+* **🔌 Auto-detects 36+ Integrations**: Seamlessly parses logs from Claude Code, Cursor, GitHub Copilot, Cline/Roo-Code, Devin, Zed, and more.
+* **💰 Accurate Cost Calculations**: Factors in input, output, and context cache read/write rates (such as prompt caching) using up-to-date pricing snap-updates from LiteLLM.
+* **⚡ Fast & Lightweight**: Uses incremental caching and file modification tracking so it only reads new or updated logs, delivering instant page loads.
+* **📈 Multiple Interfaces**: Choose between a Terminal TUI, Web Dashboard, macOS Menubar App, or a feature-rich Desktop Application.
+* **🔍 Smart Cost Audits**: Scan your history with `infinity optimize` to detect token bloat, repetitive file loads, and find opportunities to reclaim your budget.
+
+---
+
 ## ⚡ Quick Start
 
 Run it instantly without installing anything:
