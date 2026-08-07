@@ -1,6 +1,6 @@
 {
   "name": "@aruninf/infinity-token-tracker",
-  "version": "0.9.19",
+  "version": "0.9.20",
   "description": "See where your AI spend goes - by task, tool, model, and project",
   "type": "module",
   "main": "./dist/cli.js",

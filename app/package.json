@@ -1,7 +1,7 @@
 {
   "name": "infinity-token-tracker-desktop",
   "private": true,
-  "version": "0.9.19",
+  "version": "0.9.20",
   "description": "Infinity Token Tracker Desktop — Electron app fed by the infinity CLI",
   "main": "dist/electron/main.js",
   "scripts": {
