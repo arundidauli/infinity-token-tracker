@@ -1,20 +1,6 @@
-<p align="center">
-  <a href="https://claude.com/open-source-max"><img src="https://raw.githubusercontent.com/TODO/infinity-token-tracker/main/assets/open-source-recipient.png" alt="Codex and Claude for Open Source Recipient" width="720" /></a>
-</p>
+# Infinity Token Tracker
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/TODO/infinity-token-tracker/main/assets/providers.png" alt="Infinity Token Tracker" width="420" />
-</p>
-
-<p align="center"><strong>See where your AI spend goes — locally, instantly.</strong></p>
-
-<p align="center">
-    <a href="https://www.npmjs.com/package/infinity-token-tracker"><img src="https://img.shields.io/npm/v/infinity-token-tracker.svg?color=F97316" alt="npm version" /></a>
-    <a href="https://github.com/TODO/infinity-token-tracker/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/infinity-token-tracker.svg?color=F97316" alt="license" /></a>
-    <a href="https://github.com/TODO/infinity-token-tracker"><img src="https://img.shields.io/badge/node-%3E%3D22-F97316.svg" alt="node version" /></a>
-</p>
-
----
+**See where your AI spend goes — locally, instantly.**
 
 **Infinity Token Tracker** is a free, open-source, local-first analytics tool that tracks token usage and costs from AI coding environments (Claude Code, Cursor, GitHub Copilot, Gemini, Grok, and more). It reads log files locally on your disk, meaning no credentials or API keys ever leave your machine.
 
