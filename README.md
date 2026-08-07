@@ -11,7 +11,7 @@
 Run it instantly without installing anything:
 
 ```bash
-npx infinity-token-tracker
+npx @aruninf/infinity-token-tracker
 ```
 
 This launches the interactive terminal dashboard (TUI). Arrow keys change the period, and `q` quits.
@@ -24,7 +24,7 @@ To make the `infinity` command permanently available:
 
 ### 1. Via NPM (Recommended)
 ```bash
-npm install -g infinity-token-tracker
+npm install -g @aruninf/infinity-token-tracker
 ```
 *(Requires Node.js 22.13+)*
 
