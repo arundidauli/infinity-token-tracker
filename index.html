@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary SEO -->
+    <title>Infinity Token Tracker — Local-First AI Coding Spend & Token Analytics</title>
+    <meta name="description" content="Free, open-source, local-first analytics for AI coding spend. Track token usage and costs across Claude Code, Cursor, GitHub Copilot, Gemini, Grok and 36+ tools — no API keys or code ever leave your machine.">
+    <meta name="keywords" content="AI cost tracking, token usage tracker, Claude Code cost, Cursor token tracker, GitHub Copilot cost, AI coding spend, LLM token monitoring, local-first analytics, open source AI cost, prompt caching savings">
+    <meta name="theme-color" content="#08090E">
+    <meta name="author" content="Arun Kumar">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://arundidauli.github.io/infinity-token-tracker/">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arundidauli.github.io/infinity-token-tracker/">
+    <meta property="og:title" content="Infinity Token Tracker — See Where Your AI Spend Goes, Locally">
+    <meta property="og:description" content="Track tokens and costs from Claude Code, Cursor, GitHub Copilot, Gemini, Grok and 36+ AI coding tools. 100% private, local-first, free and open source.">
+    <meta property="og:site_name" content="Infinity Token Tracker">
+    <meta property="og:image" content="https://arundidauli.github.io/infinity-token-tracker/assets/logo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://arundidauli.github.io/infinity-token-tracker/">
+    <meta property="twitter:title" content="Infinity Token Tracker — Local-First AI Coding Spend Analytics">
+    <meta property="twitter:description" content="Track tokens and costs from Claude Code, Cursor, GitHub Copilot, Gemini, Grok and 36+ AI coding tools. 100% private, local-first, free and open source.">
+    <meta property="twitter:image" content="https://arundidauli.github.io/infinity-token-tracker/assets/logo.png">
+
+    <!-- Schema.org JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Infinity Token Tracker",
+      "url": "https://arundidauli.github.io/infinity-token-tracker/",
+      "description": "Free, open-source, local-first analytics tool to track token usage and cost across 36+ AI coding environments.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Linux, Windows",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Arun Kumar",
+        "url": "https://arundidauli.github.io/"
+      }
+    }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#5B8CFF',
+                            purple: '#8B7CF6',
+                            cyan: '#4DD8E6',
+                            mint: '#3ECF8E',
+                            amber: '#E8B93E',
+                            red: '#F26D6D',
+                            dark: '#08090E',
+                            card: '#0D1019',
+                            border: 'rgba(160, 175, 255, 0.12)'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['SF Mono', 'Fira Code', 'Menlo', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-[#08090E] text-[#EEF0F6] font-sans antialiased selection:bg-brand-blue/30 selection:text-white min-h-screen flex flex-col">
+
+    <!-- Ambient Glow Overlays -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 left-1/4 w-[600px] h-[500px] bg-brand-blue/10 rounded-full blur-[140px]"></div>
+        <div class="absolute top-1/2 -right-40 w-[500px] h-[500px] bg-brand-purple/10 rounded-full blur-[140px]"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-[#08090E]/80 border-b border-brand-border/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <img src="assets/logo.png" alt="Infinity Logo" class="w-8 h-8 rounded-lg shadow-lg group-hover:scale-105 transition-transform">
+                <span class="font-bold text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-brand-blue bg-clip-text text-transparent">Infinity Token Tracker</span>
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#features" class="hover:text-white transition-colors">Features</a>
+                <a href="#calculator" class="hover:text-white transition-colors">Cost Calculator</a>
+                <a href="#integrations" class="hover:text-white transition-colors">Integrations</a>
+                <a href="#quickstart" class="hover:text-white transition-colors">Quickstart</a>
+                <a href="https://github.com/arundidauli/infinity-token-tracker" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-brand-border text-white transition-all hover:scale-105">
+                    <i data-lucide="github" class="w-4 h-4"></i>
+                    <span>GitHub</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow relative z-10">
+
+        <!-- Hero Section -->
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-20 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-blue/10 border border-brand-blue/20 text-brand-cyan text-xs font-semibold uppercase tracking-wider mb-6">
+                <i data-lucide="shield-check" class="w-4 h-4"></i> 100% Private &amp; Local-First
+            </div>
+            
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.15] mb-6">
+                See where your <span class="bg-gradient-to-r from-brand-blue via-brand-purple to-brand-cyan bg-clip-text text-transparent">AI spend goes</span> — locally, instantly.
+            </h1>
+            
+            <p class="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Track real-time token usage, cost breakdowns, and cache efficiency from <strong>Claude Code, Cursor, GitHub Copilot, Gemini, Grok</strong>, and 36+ coding tools without sending data outside your machine.
+            </p>
+
+            <!-- Quick Run Box -->
+            <div class="max-w-xl mx-auto bg-brand-card/90 border border-brand-border rounded-xl p-2 sm:p-3 flex items-center justify-between shadow-2xl backdrop-blur-md mb-8">
+                <div class="flex items-center gap-3 font-mono text-sm sm:text-base text-brand-cyan pl-3 overflow-x-auto">
+                    <span class="text-slate-500 select-none">$</span>
+                    <span id="cli-cmd" class="text-slate-200 font-semibold">npx @aruninf/infinity-token-tracker</span>
+                </div>
+                <button onclick="copyCommand('npx @aruninf/infinity-token-tracker', this)" class="shrink-0 flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-blue hover:bg-brand-blue/90 text-white font-medium text-xs sm:text-sm transition-all shadow-md active:scale-95">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span>Copy</span>
+                </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-slate-400">
+                <div class="flex items-center gap-1.5">
+                    <i data-lucide="check" class="w-4 h-4 text-brand-mint"></i> No API Keys Required
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <i data-lucide="check" class="w-4 h-4 text-brand-mint"></i> Zero Network Egress
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <i data-lucide="check" class="w-4 h-4 text-brand-mint"></i> 36+ Tools Auto-Detected
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Terminal Simulator -->
+        <section class="max-w-5xl mx-auto px-4 sm:px-6 mb-24">
+            <div class="bg-[#0D1019] border border-brand-border rounded-2xl shadow-2xl overflow-hidden">
+                <!-- Terminal Titlebar -->
+                <div class="bg-[#121623] px-4 py-3 border-b border-brand-border flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-[#FF5F56]"></div>
+                        <div class="w-3 h-3 rounded-full bg-[#FFBD2E]"></div>
+                        <div class="w-3 h-3 rounded-full bg-[#27C93F]"></div>
+                        <span class="ml-2 text-xs font-mono text-slate-400">infinity — interactive terminal dashboard (TUI)</span>
+                    </div>
+                    <div class="text-[11px] font-mono text-slate-500 hidden sm:block">Press [q] to quit · [m] monthly · [d] daily</div>
+                </div>
+                
+                <!-- Terminal Output Preview -->
+                <div class="p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto text-slate-300">
+                    <div class="flex justify-between items-center pb-4 border-b border-white/5 mb-4">
+                        <div>
+                            <span class="text-brand-cyan font-bold">INFINITY TOKEN TRACKER</span>
+                            <span class="text-slate-500 ml-2">v2.4.0</span>
+                        </div>
+                        <div class="text-slate-400">
+                            Period: <span class="text-brand-amber font-semibold">Last 30 Days (Aug 2026)</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-black/30 p-3.5 rounded-lg border border-white/5">
+                            <div class="text-slate-500 text-[11px] uppercase tracking-wider mb-1">Total Estimated Spend</div>
+                            <div class="text-2xl font-bold text-brand-mint">$42.85</div>
+                            <div class="text-[11px] text-slate-400 mt-1">Saved <span class="text-brand-cyan font-semibold">$18.40</span> via prompt cache</div>
+                        </div>
+                        <div class="bg-black/30 p-3.5 rounded-lg border border-white/5">
+                            <div class="text-slate-500 text-[11px] uppercase tracking-wider mb-1">Total Tokens Processed</div>
+                            <div class="text-2xl font-bold text-brand-purple">14.82M</div>
+                            <div class="text-[11px] text-slate-400 mt-1">8.2M Cache Read · 4.6M Output</div>
+                        </div>
+                        <div class="bg-black/30 p-3.5 rounded-lg border border-white/5">
+                            <div class="text-slate-500 text-[11px] uppercase tracking-wider mb-1">Top Provider / Model</div>
+                            <div class="text-lg font-bold text-white truncate">Claude 3.7 Sonnet</div>
+                            <div class="text-[11px] text-slate-400 mt-1">Cursor &amp; Claude Code (78%)</div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="text-slate-400 text-xs font-semibold">Cost Breakdown by Active Tool:</div>
+                        <div class="space-y-1.5 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span>1. Cursor (Claude 3.7 / GPT-4o)</span>
+                                <span class="text-slate-400">$24.10 <span class="text-slate-600">[====================        ] 56%</span></span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span>2. Claude Code CLI</span>
+                                <span class="text-slate-400">$12.30 <span class="text-slate-600">[===========                 ] 28%</span></span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span>3. GitHub Copilot</span>
+                                <span class="text-slate-400">$4.25  <span class="text-slate-600">[====                        ] 10%</span></span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span>4. Cline &amp; Roo-Code</span>
+                                <span class="text-slate-400">$2.20  <span class="text-slate-600">[==                          ]  6%</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Cost Calculator Section -->
+        <section id="calculator" class="max-w-5xl mx-auto px-4 sm:px-6 mb-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold tracking-tight mb-3">Interactive LLM Token Cost Calculator</h2>
+                <p class="text-slate-400 max-w-xl mx-auto">See how prompt caching and model choice impact your daily and monthly AI spend.</p>
+            </div>
+
+            <div class="bg-brand-card border border-brand-border rounded-2xl p-6 sm:p-8 shadow-xl">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">Model</label>
+                            <select id="calc-model" onchange="calculateCost()" class="w-full bg-[#121623] border border-brand-border text-white text-sm rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-brand-blue">
+                                <option value="claude-3-7-sonnet">Claude 3.7 Sonnet ($3 / $15 per M)</option>
+                                <option value="gpt-4o">GPT-4o ($2.50 / $10 per M)</option>
+                                <option value="gemini-2-flash">Gemini 2.0 Flash ($0.10 / $0.40 per M)</option>
+                                <option value="deepseek-v3">DeepSeek-V3 ($0.14 / $0.28 per M)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-300 mb-2">
+                                <span>Input Tokens / Day</span>
+                                <span id="input-display" class="text-brand-cyan">500,000</span>
+                            </div>
+                            <input id="input-range" type="range" min="50000" max="5000000" step="50000" value="500000" oninput="calculateCost()" class="w-full accent-brand-blue cursor-pointer">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-300 mb-2">
+                                <span>Output Tokens / Day</span>
+                                <span id="output-display" class="text-brand-purple">100,000</span>
+                            </div>
+                            <input id="output-range" type="range" min="10000" max="1000000" step="10000" value="100000" oninput="calculateCost()" class="w-full accent-brand-purple cursor-pointer">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-300 mb-2">
+                                <span>Cache Hit Ratio (Prompt Caching)</span>
+                                <span id="cache-display" class="text-brand-mint">70%</span>
+                            </div>
+                            <input id="cache-range" type="range" min="0" max="95" step="5" value="70" oninput="calculateCost()" class="w-full accent-brand-mint cursor-pointer">
+                        </div>
+                    </div>
+
+                    <!-- Calculator Results Card -->
+                    <div class="bg-[#121623] border border-brand-border/80 rounded-xl p-6 flex flex-col justify-between h-full">
+                        <div>
+                            <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1">Estimated Monthly Cost</div>
+                            <div id="monthly-cost" class="text-4xl font-extrabold text-white mb-2">$38.25</div>
+                            <div class="text-xs text-slate-400">
+                                Without caching: <span id="nocache-cost" class="line-through text-slate-500">$63.00</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-6 border-t border-brand-border/60">
+                            <div class="flex items-center justify-between text-sm mb-2">
+                                <span class="text-slate-400">Monthly Savings:</span>
+                                <span id="savings-amount" class="text-brand-mint font-bold">$24.75 (39%)</span>
+                            </div>
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-slate-400">Annual Projected Spend:</span>
+                                <span id="annual-cost" class="text-white font-semibold">$459.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Grid -->
+        <section id="features" class="max-w-5xl mx-auto px-4 sm:px-6 mb-24">
+            <div class="text-center mb-14">
+                <h2 class="text-3xl font-bold tracking-tight mb-3">Engineered for Privacy &amp; Performance</h2>
+                <p class="text-slate-400 max-w-xl mx-auto">Zero network egress. Full visibility into your AI developer spend.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-brand-card border border-brand-border rounded-xl p-6 hover:border-brand-blue/40 transition-colors">
+                    <div class="w-10 h-10 rounded-lg bg-brand-blue/10 flex items-center justify-center text-brand-blue mb-4">
+                        <i data-lucide="lock" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">100% Local-First</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Parses local disk traces directly. No server relays, no proxies, and no credentials required.</p>
+                </div>
+
+                <div class="bg-brand-card border border-brand-border rounded-xl p-6 hover:border-brand-purple/40 transition-colors">
+                    <div class="w-10 h-10 rounded-lg bg-brand-purple/10 flex items-center justify-center text-brand-purple mb-4">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">36+ Integrations</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Auto-detects Claude Code, Cursor, Copilot, Cline, Devin, Zed, Windsurf, Aider, and Continue.dev.</p>
+                </div>
+
+                <div class="bg-brand-card border border-brand-border rounded-xl p-6 hover:border-brand-mint/40 transition-colors">
+                    <div class="w-10 h-10 rounded-lg bg-brand-mint/10 flex items-center justify-center text-brand-mint mb-4">
+                        <i data-lucide="trending-down" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Token Bloat Audits</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Run <code>infinity optimize</code> to find repetitive context loads, oversized files, and reclaim wasted budget.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quickstart / Install Guide -->
+        <section id="quickstart" class="max-w-4xl mx-auto px-4 sm:px-6 mb-24">
+            <div class="bg-[#121623] border border-brand-border rounded-2xl p-8 text-center">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4">Start Tracking in 5 Seconds</h2>
+                <p class="text-slate-400 max-w-md mx-auto mb-8">Run via NPX or install globally for continuous background tracking.</p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button onclick="copyCommand('npm install -g @aruninf/infinity-token-tracker', this)" class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-blue hover:bg-brand-blue/90 text-white font-semibold text-sm transition-all shadow-lg active:scale-95">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>npm install -g @aruninf/infinity-token-tracker</span>
+                    </button>
+                    <a href="https://github.com/arundidauli/infinity-token-tracker" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-brand-border text-slate-200 font-semibold text-sm transition-all">
+                        <i data-lucide="github" class="w-4 h-4"></i>
+                        <span>View Source on GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-brand-border/40 bg-[#06070B] py-8 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div>
+                © 2026 Infinity Token Tracker · Built by <a href="https://arundidauli.github.io/" class="text-slate-400 hover:text-white underline">Arun Kumar</a>.
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="https://github.com/arundidauli/infinity-token-tracker" class="hover:text-slate-300 transition-colors">GitHub Repo</a>
+                <a href="https://github.com/arundidauli/infinity-token-tracker/blob/main/LICENSE" class="hover:text-slate-300 transition-colors">MIT License</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        lucide.createIcons();
+
+        function copyCommand(text, btn) {
+            navigator.clipboard.writeText(text);
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i data-lucide="check" class="w-4 h-4 text-white"></i><span>Copied!</span>';
+            lucide.createIcons();
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                lucide.createIcons();
+            }, 2000);
+        }
+
+        const rates = {
+            'claude-3-7-sonnet': { in: 3.00, out: 15.00, cacheRead: 0.30 },
+            'gpt-4o': { in: 2.50, out: 10.00, cacheRead: 1.25 },
+            'gemini-2-flash': { in: 0.10, out: 0.40, cacheRead: 0.025 },
+            'deepseek-v3': { in: 0.14, out: 0.28, cacheRead: 0.014 }
+        };
+
+        function calculateCost() {
+            const modelKey = document.getElementById('calc-model').value;
+            const inTokens = parseInt(document.getElementById('input-range').value, 10);
+            const outTokens = parseInt(document.getElementById('output-range').value, 10);
+            const cacheRatio = parseInt(document.getElementById('cache-range').value, 10) / 100;
+
+            document.getElementById('input-display').innerText = inTokens.toLocaleString();
+            document.getElementById('output-display').innerText = outTokens.toLocaleString();
+            document.getElementById('cache-display').innerText = `${Math.round(cacheRatio * 100)}%`;
+
+            const rate = rates[modelKey];
+            
+            // Daily cost with cache
+            const cachedInputTokens = inTokens * cacheRatio;
+            const uncachedInputTokens = inTokens * (1 - cacheRatio);
+            
+            const dailyInCost = ((uncachedInputTokens * rate.in) + (cachedInputTokens * rate.cacheRead)) / 1000000;
+            const dailyOutCost = (outTokens * rate.out) / 1000000;
+            const dailyTotal = dailyInCost + dailyOutCost;
+            const monthlyTotal = dailyTotal * 30;
+
+            // Daily cost without cache
+            const dailyNoCache = ((inTokens * rate.in) + (outTokens * rate.out)) / 1000000;
+            const monthlyNoCache = dailyNoCache * 30;
+            const savings = monthlyNoCache - monthlyTotal;
+            const savingsPercent = Math.round((savings / monthlyNoCache) * 100);
+
+            document.getElementById('monthly-cost').innerText = `$${monthlyTotal.toFixed(2)}`;
+            document.getElementById('nocache-cost').innerText = `$${monthlyNoCache.toFixed(2)}`;
+            document.getElementById('savings-amount').innerText = `$${savings.toFixed(2)} (${savingsPercent}%)`;
+            document.getElementById('annual-cost').innerText = `$${(monthlyTotal * 12).toFixed(2)}`;
+        }
+
+        // Initialize calculator
+        calculateCost();
+    </script>
+</body>
+</html>

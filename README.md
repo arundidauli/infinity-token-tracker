@@ -6,6 +6,12 @@
 
 ---
 
+## 🚀 Live Demo & Web App
+* **Live GitHub Page & Interactive Calculator**: [https://arundidauli.github.io/infinity-token-tracker/](https://arundidauli.github.io/infinity-token-tracker/)
+* **GitHub Repository**: [https://github.com/arundidauli/infinity-token-tracker](https://github.com/arundidauli/infinity-token-tracker)
+
+---
+
 ## 🌟 Key Benefits
 
 * **🔒 100% Private & Local-First**: No proxies, wrappers, or external API keys required. Your source code, prompts, and credentials never leave your machine.
@@ -109,7 +115,7 @@ If you want to build and run the desktop application from the source code:
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/aruninf/infinity-token-tracker.git
+   git clone https://github.com/arundidauli/infinity-token-tracker.git
    cd infinity-token-tracker
    ```
 2. Install dependencies:
