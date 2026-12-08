@@ -150,3 +150,6 @@ Infinity Token Tracker automatically auto-detects and extracts usage from **36+ 
 ## 🔒 Privacy First
 
 Everything runs on your computer. It reads local trace directories and session logs (e.g. `~/.claude/sessions/` or Cursor databases) and uses pricing data cached locally. **Your code, prompts, and tokens never touch third-party servers.**
+
+---
+**Author & Keywords:** Arun Kumar (`aruninf`) · `arunandroid` · `androidarun` · `arun android` · `arundidauli` · `android arun` · `arun kumar`
